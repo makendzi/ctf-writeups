@@ -1,1 +1,1 @@
-3f08c518adb3b5c1359849657a9b2079
+Even without analysing, we can start to understand what sort of interaction the process is capable of with the operating system. DLL's are structured very similarly to executables, however, they cannot be directly executed. Moreover, multiple applications can interact with a DLL all at the same time. We can list the DLL's that "drpbx.exe" references with dlllist
