@@ -1,1 +1,2 @@
-An essential part of threat hunting is excluding false positives. When we look at YARA, this means creating rules that uniquely identify the threat you are looking for. This is easier said than done. YARA rules can get complex very fast when tailored toward specific malware. Using well-written and tested YARA rules is a must. This leaves us with two choices: You either dive deep into the specifics of writing YARA rules or use YARA rules created by experts
+brute-force attack. It is a method where an attacker attempts many possible passwords or keys until they discover the correct one. The attacker does not need to know the password beforehand; they simply rely on repeated guesses and automation to increase their chances of success.
+
