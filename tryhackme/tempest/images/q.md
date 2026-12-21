@@ -1,1 +1,6 @@
-Bringing a new binary to the system can trigger security measures, such as AV analysis and application control policies. On the other hand, scripts may bypass some of the checks and leave fewer traces in the logs and forensic artifacts. Script-based execution can also bypass some behavioral checks: it's one thing if an unsigned xfjqkan.exe starts doing system discovery, and another if a trusted python.exe interpreter does. 
+const encoded = 'eXJ0LGVtLGtjYWg=';
+const decoded = atob(encoded);                           // "yrt,em,kcah"
+const reversed = decoded.split('').reverse().join('');   // "hack,me,try"
+const parts = reversed.split(',');                       // [hack,me,try]
+const merged = [parts[2], parts[0], parts[1]].join('');  // "tryhackme"
+console.log(merged);
