@@ -1,1 +1,1 @@
-Here is something worth noticing: sudo is itself a SUID-root binary. It is owned by root and carries the set user ID bit, which is exactly why a flaw in sudo's own logic can hand out root access. The bug is in sudo's own decision-making, not in a file left lying around.
+Malicious documents are one of the primary ways the attackers use to get initial access to a system or break into the network. Many APT groups have found utilizing spearphishing attachments as their Initial access technique
