@@ -1,4 +1,4 @@
-# MalBuster — TryHackMe Walkthrough
+# MalBuster - TryHackMe Walkthrough
 
 **Category:** Static Malware Analysis  
 **Learning path:** SOC Level 2  
@@ -10,18 +10,18 @@ MalBuster is a challenge focused on the static analysis of four unknown malware 
 
 ## Tools Used
 
-- **PEStudio** — PE headers, hashes, imports and version information.
-- **VirusTotal** — threat labels and antivirus signatures.
-- **abuse.ch (URLhaus and MalwareBazaar)** — malware identification using file hashes.
-- **Ghidra** — inspection of imported functions.
-- **capa** — capability detection and MITRE ATT&CK mapping.
-- **Strings and PowerShell** — extraction and filtering of readable strings.
+- **PEStudio** - PE headers, hashes, imports and version information.
+- **VirusTotal** - threat labels and antivirus signatures.
+- **abuse.ch (URLhaus and MalwareBazaar)** - malware identification using file hashes.
+- **Ghidra** - inspection of imported functions.
+- **capa** - capability detection and MITRE ATT&CK mapping.
+- **Strings and PowerShell** - extraction and filtering of readable strings.
 
 The following walkthrough contains spoilers. All analysis was performed on the supplied lab samples. External reputation results reflect the captured reports and may change over time.
 
 ---
 
-## Question 1 — Binary Architecture
+## Question 1 - Binary Architecture
 
 **Based on the architecture of the binary, is `malbuster_1` a 32-bit or a 64-bit application?**
 
@@ -31,7 +31,7 @@ I opened `malbuster_1` in PEStudio and checked the `cpu` property in the main fi
 
 **Answer:** `32-bit`
 
-## Question 2 — MD5 Hash
+## Question 2 - MD5 Hash
 
 **What is the MD5 hash of `malbuster_1`?**
 
@@ -41,7 +41,7 @@ The main PEStudio panel also displays the MD5, SHA-1 and SHA-256 hashes of the s
 
 **Answer:** `4348da65e4aeae6472c7f97d6dd8ad8f`
 
-## Question 3 — Popular Threat Label
+## Question 3 - Popular Threat Label
 
 **Using the hash, what is the popular threat label of `malbuster_1` according to VirusTotal?**
 
@@ -51,7 +51,7 @@ I looked up the sample by its hash on VirusTotal and opened the **Detection** ta
 
 **Answer:** `trojan.zbot/smrl`
 
-## Question 4 — Avira Malware Signature
+## Question 4 - Avira Malware Signature
 
 **Based on VirusTotal detection, what is the malware signature of `malbuster_2` according to Avira?**
 
@@ -61,7 +61,7 @@ I searched for the hash of `malbuster_2` on VirusTotal and located **Avira (no c
 
 **Answer:** `HEUR/AGEN.1306860`
 
-## Question 5 — _CorExeMain Import
+## Question 5 - _CorExeMain Import
 
 **`malbuster_2` imports the function `_CorExeMain`. From which DLL file does it import this function?**
 
@@ -71,7 +71,7 @@ I opened the **functions** section in PEStudio and located `_CorExeMain`. The co
 
 **Answer:** `mscoree.dll`
 
-## Question 6 — Original Filename
+## Question 6 - Original Filename
 
 **Based on the VS_VERSION_INFO header, what is the original name of `malbuster_2`?**
 
@@ -81,7 +81,7 @@ I navigated to the **version** section in PEStudio and inspected the `OriginalFi
 
 **Answer:** `7JYpE.exe`
 
-## Question 7 — Malware Signature of malbuster_3
+## Question 7 - Malware Signature of malbuster_3
 
 **Using the hash of `malbuster_3`, what is its malware signature based on abuse.ch?**
 
@@ -91,7 +91,7 @@ I used the sample's hash to locate its associated record on abuse.ch. The URLhau
 
 **Answer:** `TrickBot`
 
-## Question 8 — Malware Signature of malbuster_4
+## Question 8 - Malware Signature of malbuster_4
 
 **Using the hash of `malbuster_4`, what is its malware signature based on abuse.ch?**
 
@@ -101,7 +101,7 @@ I searched for the hash of `malbuster_4` in MalwareBazaar and checked the **Sign
 
 **Answer:** `Zloader`
 
-## Question 9 — DOS Stub Message
+## Question 9 - DOS Stub Message
 
 **What is the message found in the DOS_STUB of `malbuster_4`?**
 
@@ -118,7 +118,7 @@ The output contained a modified DOS stub message rather than the standard Window
 
 **Answer:** `!This Salfram cannot be run in DOS mode.`
 
-## Question 10 — ShellExecuteA Import
+## Question 10 - ShellExecuteA Import
 
 **`malbuster_4` imports the function `ShellExecuteA`. From which DLL file does it import this function?**
 
@@ -128,7 +128,7 @@ I imported the sample into Ghidra, opened **Symbol Tree → Imports**, and searc
 
 **Answer:** `shell32.dll`
 
-## Question 11 — Anti-VM Instructions
+## Question 11 - Anti-VM Instructions
 
 **Using capa, how many anti-VM instructions were identified in `malbuster_1`?**
 
@@ -146,7 +146,7 @@ The output identified an anti-VM capability under `anti-analysis/anti-vm/vm-dete
 
 > Evidence note: The screenshot establishes the anti-VM capability, while the count of three comes from the completed challenge answers. The three RC4 matches shown in the screenshot are unrelated to the anti-VM count. A verbose capa report (`-vv`) can be used to inspect individual rule matches.
 
-## Question 12 — Keylogging
+## Question 12 - Keylogging
 
 **Using capa, which binary can log keystrokes?**
 
@@ -160,7 +160,7 @@ I inspected capa's results for the samples. The report for `malbuster_3` contain
 
 **Answer:** `malbuster_3`
 
-## Question 13 — Discovery Technique
+## Question 13 - Discovery Technique
 
 **Using capa, what is the MITRE ID of the DISCOVERY technique used by `malbuster_4`?**
 
@@ -174,7 +174,7 @@ I analyzed `malbuster_4` with capa and inspected the ATT&CK table. Under the Dis
 
 **Answer:** `T1083`
 
-## Question 14 — GodMode String
+## Question 14 - GodMode String
 
 **Which binary contains the string `GodMode`?**
 
@@ -188,7 +188,7 @@ strings -n 10 .\Samples\malbuster_2 | Select-String "GodMode"
 
 **Answer:** `malbuster_2`
 
-## Question 15 — Mozilla User-Agent
+## Question 15 - Mozilla User-Agent
 
 **Which binary contains the string `Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)`?**
 
@@ -212,4 +212,4 @@ Static analysis can reveal potential functionality, but an imported API, a strin
 
 ## Lab Source
 
-- TryHackMe — MalBuster (SOC Level 2, Static Malware Analysis)
+- TryHackMe - MalBuster (SOC Level 2, Static Malware Analysis)
