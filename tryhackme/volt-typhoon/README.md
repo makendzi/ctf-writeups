@@ -1,4 +1,4 @@
-# Volt Typhoon — TryHackMe Walkthrough
+# Volt Typhoon - TryHackMe Walkthrough
 
 ## Overview
 
@@ -22,7 +22,7 @@ I started with the ADSelfService Plus logs and then pivoted to the compromised a
 
 Set the Splunk time picker to include **March 24–29, 2024**. The searches below are simplified from the investigation screenshots; the date range is handled by the time picker instead of repeating `earliest` and `latest` in every query. Sort events chronologically with `sort +_time` and inspect the original event for the full command line. In this dataset, the Splunk `host` field is `volthunter`; the affected server names may appear in the raw event instead.
 
-## Question 1 — Password Change
+## Question 1 - Password Change
 
 **At what time (ISO 8601 format) was Dean's password changed and the account taken over?**
 
@@ -37,7 +37,7 @@ The search returned two password-change events. I selected the one marked `compl
 
 **Answer:** `2024-03-24T11:10:22`
 
-## Question 2 — New Administrator Account
+## Question 2 - New Administrator Account
 
 **What is the name of the new administrator account created shortly after Dean's account was compromised?**
 
@@ -63,7 +63,7 @@ The WMIC record at `2024-03-24T11:11:12` reports successful execution of an acco
 
 **Answer:** `voltyp-admin`
 
-## Question 3 — Remote Drive Discovery
+## Question 3 - Remote Drive Discovery
 
 **What command did the attacker run to obtain information about local drives on server01 and server02?**
 
@@ -82,7 +82,7 @@ I reviewed the disk-related commands and selected the event referencing both ser
 wmic /node:server01, server02 logicaldisk get caption, filesystem, freespace, size, volumename
 ```
 
-## Question 4 — AD Database Archive
+## Question 4 - AD Database Archive
 
 **What password did the attacker set on the archive containing the copied AD database?**
 
@@ -97,7 +97,7 @@ The results show activity involving `ntdsutil.exe`, `temp.dit`, a transfer to `w
 
 **Answer:** `d5ag0nm@5t3r`
 
-## Question 5 — Web Shell Location
+## Question 5 - Web Shell Location
 
 **In which directory was the web shell placed?**
 
@@ -114,7 +114,7 @@ The later copy event identifies `C:\Windows\Temp\iisstart.aspx` as the source fi
 
 **Answer:** `C:\Windows\Temp\`
 
-## Question 6 — RDP History Cleanup
+## Question 6 - RDP History Cleanup
 
 **What PowerShell cmdlet did the attacker use to remove the Most Recently Used (MRU) record?**
 
@@ -129,7 +129,7 @@ The results include a PowerShell Event ID 800 record referencing `MRU0` and `Rem
 
 **Answer:** `Remove-ItemProperty`
 
-## Question 7 — Archive Renaming
+## Question 7 - Archive Renaming
 
 **What was the new filename, including its extension, after the attacker renamed the archive?**
 
@@ -144,12 +144,12 @@ I followed the archive-related WMIC events and found the rename operation refere
 
 **Answer:** `cl64.gif`
 
-## Question 8 — Virtualization Discovery
+## Question 8 - Virtualization Discovery
 
 **Under what registry path did the attacker check for evidence of a virtualized environment?**
 
 ```spl
-*hklm*
+*hk*
 | sort +_time
 ```
 
@@ -159,12 +159,12 @@ I reviewed the registry-related PowerShell activity and found a `Get-ItemPropert
 
 **Answer:** `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control`
 
-## Question 9 — Credential-Related Registry Discovery
+## Question 9 - Credential-Related Registry Discovery
 
 **What three pieces of software did the attacker investigate using `reg query`?**
 
 ```spl
-"reg query"
+*reg query*
 | sort +_time
 ```
 
@@ -174,7 +174,7 @@ The PowerShell logs reveal registry queries related to OpenSSH, PuTTY and RealVN
 
 **Answer:** `OpenSSH, putty, realvnc`
 
-## Question 10 — Encoded Mimikatz Command
+## Question 10 - Encoded Mimikatz Command
 
 **What was the full decoded command used by the attacker to download and run Mimikatz?**
 
@@ -193,7 +193,7 @@ The decoded text references a Mimikatz download, a local executable path and pro
 
 **Answer:** See the full decoded command in the screenshot above (recorded malware-related command, not executed as part of this walkthrough). The key artifacts are `mimikatz.exe`, `C:\Temp\db2\mimikatz.exe` and `lsass.dmp`.
 
-## Question 11 — Windows Security Log Enumeration
+## Question 11 - Windows Security Log Enumeration
 
 **What Windows Event IDs did the attacker search for using `wevtutil`?**
 
@@ -216,7 +216,7 @@ I inspected the event IDs inside the recorded query arguments. These are the Win
 
 **Answer:** `4624 4625 4769`
 
-## Question 12 — Web Shell Copy
+## Question 12 - Web Shell Copy
 
 **What was the name of the new web shell copied to server-02?**
 
@@ -233,7 +233,7 @@ The command is consistent with lateral movement and staging a web shell; it does
 
 **Answer:** `AuditReport.jspx`
 
-## Question 13 — Financial Data Collection
+## Question 13 - Financial Data Collection
 
 **Which three financial files did the attacker make copies of using PowerShell?**
 
@@ -252,7 +252,7 @@ These events document collection and staging activity, not proof that the files 
 
 **Answer:** `2022.csv 2023.csv 2024.csv`
 
-## Question 14 — Netsh Port Proxy
+## Question 14 - Netsh Port Proxy
 
 **What connect address and port did the attacker use when configuring the proxy for C2 communications?**
 
@@ -269,7 +269,7 @@ I reviewed the `netsh` results for port-proxy configuration rather than ordinary
 
 The configuration is consistent with the proxy behavior described by the challenge, although network traffic would be needed to confirm actual C2 communication.
 
-## Question 15 — Event Log Clearing
+## Question 15 - Event Log Clearing
 
 **What four types of Windows event logs did the attacker attempt to clear?**
 
@@ -296,4 +296,4 @@ The recorded command indicates an attempt to remove evidence. It does not confir
 
 ## Lab Source
 
-TryHackMe — **Volt Typhoon**. All evidence and answers in this walkthrough refer to the training environment. The SPL examples are adapted from the investigation screenshots and have not been independently rerun.
+TryHackMe - **Volt Typhoon**. All evidence and answers in this walkthrough refer to the training environment. The SPL examples are adapted from the investigation screenshots and have not been independently rerun.
