@@ -1,4 +1,4 @@
-# Monday Monitor — TryHackMe Walkthrough
+# Monday Monitor - TryHackMe Walkthrough
 
 **Category:** Wazuh for SOC and GRC  
 **Learning path:** SOC Level 2  
@@ -10,9 +10,9 @@ Monday Monitor is a defensive security challenge focused on investigating suspic
 
 ## Tools Used
 
-- **Wazuh Dashboard** — searching and investigating endpoint alerts with DQL (Dashboards Query Language).
-- **Sysmon telemetry** — examining process creation events and command-line arguments.
-- **CyberChef** — decoding Base64-encoded data.
+- **Wazuh Dashboard** - searching and investigating endpoint alerts with DQL (Dashboards Query Language).
+- **Sysmon telemetry** - examining process creation events and command-line arguments.
+- **CyberChef** - decoding Base64-encoded data.
 
 > Spoiler warning: this walkthrough contains the challenge answers. All findings relate to the supplied training environment. The commands shown in the search results are evidence to inspect, not instructions to execute.
 
@@ -32,7 +32,7 @@ The most useful fields for this investigation were:
 
 ---
 
-## Question 1 — Downloaded File
+## Question 1 - Downloaded File
 
 **Initial access was established using a downloaded file via PowerShell. What is the file name downloaded from the external IP address?**
 
@@ -50,7 +50,7 @@ The search returned four hits. Inspecting the command-line arguments revealed a 
 
 **Answer:** `SwiftSpend_Financial_Expenses.xlsm`
 
-## Question 2 — Scheduled Task Name
+## Question 2 - Scheduled Task Name
 
 **What is the name of the scheduled task, created soon after the infection?**
 
@@ -68,7 +68,7 @@ The search returned four hits. An expanded event contained a task-creation comma
 
 **Answer:** `ATOM`
 
-## Question 3 — Scheduled Task Execution Time
+## Question 3 - Scheduled Task Execution Time
 
 **What time is the scheduled task meant to run daily (e.g., 15:30)?**
 
@@ -80,7 +80,7 @@ I inspected the same command line from Question 2. The `/SC DAILY` argument spec
 
 This is the scheduled start time, not necessarily the time at which the task was created or actually executed.
 
-## Question 4 — Encoded Scheduled Task Payload
+## Question 4 - Encoded Scheduled Task Payload
 
 **What command was encoded inside the scheduled task's payload?**
 
@@ -94,7 +94,7 @@ I copied the encoded string into CyberChef and used the **From Base64** operatio
 
 Base64 is an encoding mechanism, not encryption. Decoding the string revealed the intended command, but does not prove that the command subsequently ran.
 
-## Question 5 — Account Password
+## Question 5 - Account Password
 
 **What password was set for the newly-created user account?**
 
@@ -114,7 +114,7 @@ The search returned 34 hits. The Sysmon process creation events showed commands 
 
 Although the question refers to a newly-created account, the captured evidence shows modification of the existing Guest account rather than creation of a new one. The password above is a challenge-specific lab value.
 
-## Question 6 — Credential Dumping Executable
+## Question 6 - Credential Dumping Executable
 
 **What is the name of the .exe that was used to dump credentials?**
 
@@ -134,7 +134,7 @@ The search returned 49 hits. Reviewing the command-line entries around 14:12 rev
 
 The screenshot identifies the executable in a prerequisite path check (`Test-Path`). It does not independently demonstrate successful credential dumping or reveal any recovered credentials.
 
-## Question 7 — Exfiltrated Data
+## Question 7 - Exfiltrated Data
 
 **Data was exfiltrated from the host. What was the flag included in the data?**
 
