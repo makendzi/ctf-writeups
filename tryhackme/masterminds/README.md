@@ -1,4 +1,4 @@
-# Masterminds — Network Traffic Investigation
+# Masterminds - Network Traffic Investigation
 
 ## Overview
 
@@ -31,7 +31,7 @@ The family names are the accepted challenge results, not independent reverse-eng
 
 ---
 
-## Infection 1 — Emotet
+## Infection 1 - Emotet
 
 ### Q1. What is the victim's IP address?
 
@@ -119,7 +119,7 @@ _path == "http" | cut ts, id.orig_h, id.resp_h, method, host, uri
 
 ---
 
-## Infection 2 — RedLine Stealer
+## Infection 2 - RedLine Stealer
 
 ### Q1. What is the victim machine's IP address?
 
@@ -146,8 +146,8 @@ _path == "http" | method == "POST"
 
 **Answers:**
 
-- Q2 — Destination IP: `5.181.156.252`
-- Q3 — POST requests: `3`
+- Q2 - Destination IP: `5.181.156.252`
+- Q3 - POST requests: `3`
 
 POST requests can carry data to a remote server, but without examining their content they do not prove exfiltration.
 
@@ -164,9 +164,9 @@ _path == "http" | method == "GET"
 
 **Answers:**
 
-- Q4 — Domain: `hypercustom[.]top`
-- Q5 — URI: `/jollion/apines.exe`
-- Q6 — Destination IP: `45.95.203.28`
+- Q4 - Domain: `hypercustom[.]top`
+- Q5 - URI: `/jollion/apines.exe`
+- Q6 - Destination IP: `45.95.203.28`
 
 ### Q7. What were the source and destination IPs of the two Suricata network Trojan alerts?
 
@@ -191,7 +191,7 @@ event_type == "alert" | alert.category == "A Network Trojan was detected"
 
 ---
 
-## Infection 3 — Phorpiex
+## Infection 3 - Phorpiex
 
 ### Q1. What is the victim machine's IP address?
 
@@ -221,7 +221,7 @@ _path == "http" | id.orig_h == 192.168.75.232
 
 **Answers:**
 
-| Order | Q2 — Domain | Q3 — IP address |
+| Order | Q2 - Domain | Q3 - IP address |
 | --- | --- | --- |
 | 1 | `efhoahegue[.]ru` | `162.217.98.146` |
 | 2 | `afhoahegue[.]ru` | `199.21.76.77` |
@@ -328,7 +328,7 @@ These are historical network indicators from the laboratory captures. Validate r
 
 ## References
 
-- [TryHackMe — Masterminds](https://tryhackme.com/room/masterminds)
+- [TryHackMe - Masterminds](https://tryhackme.com/room/masterminds)
 - [Zeek documentation](https://docs.zeek.org/)
 - [Suricata documentation](https://docs.suricata.io/)
 - [VirusTotal](https://www.virustotal.com/)
