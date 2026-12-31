@@ -19,7 +19,7 @@ This investigation uses command-line packet analysis and passive OSINT to recons
 
 ## Investigation
 
-### Initial triage — Identify suspicious DNS activity
+### Initial triage - Identify suspicious DNS activity
 
 I extracted DNS query names, removed empty lines and ranked them by frequency:
 
@@ -92,7 +92,7 @@ tshark -r teamwork.pcap -Y 'http.request.method == "POST"' \
 
 The detailed packet view exposed the submitted email. This established that the client transmitted form data to the suspicious site. No live interaction with the site was necessary.
 
-![HTTP POST investigation — sensitive form values should be redacted before publication](images/http-post-analysis.png)
+![HTTP POST investigation - sensitive form values should be redacted before publication](images/http-post-analysis.png)
 
 **Answer (defanged, as shown in the lab):** `johnny5alive[at]gmail[.]com`
 
@@ -125,7 +125,7 @@ The internal client address and submitted email are investigation artifacts, not
 
 ## References
 
-- [TryHackMe — TShark Challenge I: Teamwork](https://tryhackme.com/room/tsharkchallengesone)
+- [TryHackMe - TShark Challenge I: Teamwork](https://tryhackme.com/room/tsharkchallengesone)
 - [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
 - [Wireshark HTTP display filter reference](https://www.wireshark.org/docs/dfref/h/http.html)
 - [VirusTotal](https://www.virustotal.com/)
